@@ -31,3 +31,12 @@ the punchline, and "until morning" prices how long Ruth waits
 without help. Every specific is causal: remove the fever and it is
 a bedtime joke, remove the bedtime and there is no router logic,
 only cruelty.
+
+## Validation
+
+`main.py` checks the frozen line before writing anything: 1-160
+characters, a single trimmed line, and a SHA-256 pin over its
+UTF-8 bytes (127 characters, 128 bytes, because of the degree
+sign). If any check fails the run stops and no `entry.txt` is
+written, so the harness can never grade a silently edited
+variant of the judged sentence.

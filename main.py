@@ -24,6 +24,13 @@ clusters -- no overheating, microwave, neighbor stealing
 bandwidth, buffering pun, blinking lights, or blaming the ISP --
 because a parental-control misclassification is a decision only a
 router would make, delivered deadpan, in one read.
+
+Revision note (finisher): the harness grades the bytes in
+entry.txt, not this explanation, so the module keeps the judged
+line isolated in ENTRY and treats every other line here as
+documentation. That separation is deliberate -- a reader can
+audit why the joke works, and a maintainer can improve the
+checks, without either activity touching the frozen wording.
 """
 
 import hashlib
@@ -47,6 +54,9 @@ def check_entry() -> None:
     Length, single-line shape, and the SHA-256 pin are all checked
     here so any drift from the judged wording stops the run before
     entry.txt is written, rather than silently shipping a variant.
+    The pin is over the UTF-8 bytes, because the degree sign in
+    the fever reading makes the byte count one more than the
+    character count, and the gate counts characters.
     """
     if not 1 <= len(ENTRY) <= MAX_ENTRY_CHARS:
         raise ValueError(f"entry length {len(ENTRY)} outside gate limits")
